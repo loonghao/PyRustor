@@ -397,21 +397,14 @@ impl Refactor {
     }
 
     /// Add type hints to function definitions
-    pub fn add_type_hints(&mut self, hints: HashMap<String, String>) -> Result<()> {
-        // This would add type hints to functions based on the provided mapping
-        // For now, this is a placeholder
-
-        for (func_name, type_hint) in hints {
-            self.changes.push(RefactorChange {
-                change_type: ChangeType::Custom {
-                    description: format!("Added type hint '{type_hint}' to function '{func_name}'"),
-                },
-                description: format!("Added type hints to function '{func_name}'"),
-                location: None,
-            });
-        }
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because AST type-hint insertion is not implemented yet.
+    pub fn add_type_hints(&mut self, _hints: HashMap<String, String>) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "add_type_hints is not implemented yet",
+        ))
     }
 
     /// Apply a custom transformation function
@@ -442,101 +435,52 @@ impl Refactor {
     }
 
     /// Remove unused imports from the module
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because unused-import removal is not implemented yet.
     pub fn remove_unused_imports(&mut self) -> Result<()> {
-        // This is a simplified implementation
-        // A full implementation would:
-        // 1. Analyze all names used in the module
-        // 2. Check which imports are actually referenced
-        // 3. Remove unused import statements
-
-        let removed_count = 0;
-
-        // For now, this is a placeholder that doesn't actually remove anything
-        // In a real implementation, we would need to:
-        // - Build a symbol table of all used names
-        // - Compare against imported names
-        // - Remove unused import statements from the AST
-
-        if removed_count > 0 {
-            self.changes.push(RefactorChange {
-                change_type: ChangeType::Custom {
-                    description: format!("Removed {removed_count} unused imports"),
-                },
-                description: format!("Removed {removed_count} unused imports"),
-                location: None,
-            });
-        }
-
-        Ok(())
+        Err(PyRustorError::refactor_error(
+            "remove_unused_imports is not implemented yet",
+        ))
     }
 
     /// Sort imports according to PEP 8 guidelines
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because import sorting is not implemented yet.
     pub fn sort_imports(&mut self) -> Result<()> {
-        // This would sort imports in the following order:
-        // 1. Standard library imports
-        // 2. Related third party imports
-        // 3. Local application/library specific imports
-
-        // For now, this is a placeholder
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: "Sorted imports according to PEP 8".to_string(),
-            },
-            description: "Sorted imports".to_string(),
-            location: None,
-        });
-
-        Ok(())
+        Err(PyRustorError::refactor_error(
+            "sort_imports is not implemented yet",
+        ))
     }
 
     /// Extract a method from selected code
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because method extraction is not implemented yet.
     pub fn extract_method(
         &mut self,
-        method_name: &str,
-        start_line: usize,
-        end_line: usize,
+        _method_name: &str,
+        _start_line: usize,
+        _end_line: usize,
     ) -> Result<()> {
-        // This would:
-        // 1. Extract the code between start_line and end_line
-        // 2. Analyze variable usage to determine parameters and return values
-        // 3. Create a new method with the extracted code
-        // 4. Replace the original code with a method call
-
-        // For now, this is a placeholder
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!(
-                    "Extracted method '{method_name}' from lines {start_line}-{end_line}"
-                ),
-            },
-            description: format!("Extracted method '{method_name}'"),
-            location: Some(SourceLocation {
-                line: start_line,
-                column: 0,
-            }),
-        });
-
-        Ok(())
+        Err(PyRustorError::refactor_error(
+            "extract_method is not implemented yet",
+        ))
     }
 
     /// Inline a method call
-    pub fn inline_method(&mut self, method_name: &str) -> Result<()> {
-        // This would:
-        // 1. Find the method definition
-        // 2. Find all calls to the method
-        // 3. Replace calls with the method body (with appropriate variable substitution)
-        // 4. Remove the method definition if no longer used
-
-        // For now, this is a placeholder
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Inlined method '{method_name}'"),
-            },
-            description: format!("Inlined method '{method_name}'"),
-            location: None,
-        });
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because method inlining is not implemented yet.
+    pub fn inline_method(&mut self, _method_name: &str) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "inline_method is not implemented yet",
+        ))
     }
 
     // ========== Bottom-level API for advanced users ==========
@@ -572,122 +516,63 @@ impl Refactor {
     }
 
     /// Replace a specific AST node with new code (bottom-level API)
-    pub fn replace_node(&mut self, node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
-        // This is a placeholder implementation
-        // In a full implementation, this would:
-        // 1. Navigate to the node using the path
-        // 2. Parse the new_code into AST nodes
-        // 3. Replace the node in the AST
-        // 4. Update source tracking
-
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Replaced {} node with new code", node_ref.node_type),
-            },
-            description: format!("Node replacement: {}", node_ref.node_type),
-            location: node_ref.location.as_ref().map(|loc| SourceLocation {
-                line: loc.line,
-                column: loc.column,
-            }),
-        });
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because node replacement is not implemented yet.
+    pub fn replace_node(&mut self, _node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "replace_node is not implemented yet",
+        ))
     }
 
     /// Remove a specific AST node (bottom-level API)
-    pub fn remove_node(&mut self, node_ref: &AstNodeRef) -> Result<()> {
-        // This is a placeholder implementation
-        // In a full implementation, this would:
-        // 1. Navigate to the node using the path
-        // 2. Remove the node from its parent
-        // 3. Update source tracking
-
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Removed {} node", node_ref.node_type),
-            },
-            description: format!("Node removal: {}", node_ref.node_type),
-            location: node_ref.location.as_ref().map(|loc| SourceLocation {
-                line: loc.line,
-                column: loc.column,
-            }),
-        });
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because node removal is not implemented yet.
+    pub fn remove_node(&mut self, _node_ref: &AstNodeRef) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "remove_node is not implemented yet",
+        ))
     }
 
     /// Insert code before a specific AST node (bottom-level API)
-    pub fn insert_before(&mut self, node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
-        // This is a placeholder implementation
-        // In a full implementation, this would:
-        // 1. Navigate to the node using the path
-        // 2. Parse the new_code into AST nodes
-        // 3. Insert the nodes before the target node
-        // 4. Update source tracking
-
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Inserted code before {} node", node_ref.node_type),
-            },
-            description: format!("Code insertion before: {}", node_ref.node_type),
-            location: node_ref.location.as_ref().map(|loc| SourceLocation {
-                line: loc.line,
-                column: loc.column,
-            }),
-        });
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because inserting before a node is not implemented yet.
+    pub fn insert_before(&mut self, _node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "insert_before is not implemented yet",
+        ))
     }
 
     /// Insert code after a specific AST node (bottom-level API)
-    pub fn insert_after(&mut self, node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
-        // This is a placeholder implementation
-        // In a full implementation, this would:
-        // 1. Navigate to the node using the path
-        // 2. Parse the new_code into AST nodes
-        // 3. Insert the nodes after the target node
-        // 4. Update source tracking
-
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Inserted code after {} node", node_ref.node_type),
-            },
-            description: format!("Code insertion after: {}", node_ref.node_type),
-            location: node_ref.location.as_ref().map(|loc| SourceLocation {
-                line: loc.line,
-                column: loc.column,
-            }),
-        });
-
-        Ok(())
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because inserting after a node is not implemented yet.
+    pub fn insert_after(&mut self, _node_ref: &AstNodeRef, _new_code: &str) -> Result<()> {
+        Err(PyRustorError::refactor_error(
+            "insert_after is not implemented yet",
+        ))
     }
 
     /// Replace code in a specific line range (bottom-level API)
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because range replacement is not implemented yet.
     pub fn replace_code_range(
         &mut self,
-        start_line: usize,
-        end_line: usize,
+        _start_line: usize,
+        _end_line: usize,
         _new_code: &str,
     ) -> Result<()> {
-        // This is a placeholder implementation
-        // In a full implementation, this would:
-        // 1. Identify the AST nodes in the line range
-        // 2. Parse the new_code into AST nodes
-        // 3. Replace the nodes in the range
-        // 4. Update source tracking
-
-        self.changes.push(RefactorChange {
-            change_type: ChangeType::Custom {
-                description: format!("Replaced code in lines {}-{}", start_line, end_line),
-            },
-            description: format!("Range replacement: lines {}-{}", start_line, end_line),
-            location: Some(SourceLocation {
-                line: start_line,
-                column: 0,
-            }),
-        });
-
-        Ok(())
+        Err(PyRustorError::refactor_error(
+            "replace_code_range is not implemented yet",
+        ))
     }
 
     /// Get a code generator for creating Python code snippets (bottom-level API)
@@ -696,32 +581,14 @@ impl Refactor {
     }
 
     /// Modernize string formatting patterns
+    ///
+    /// # Errors
+    ///
+    /// Currently returns an error because string formatting modernization is not implemented yet.
     pub fn modernize_string_formatting(&mut self) -> Result<()> {
-        // This would modernize various string formatting patterns:
-        // 1. % formatting -> f-strings
-        // 2. .format() -> f-strings (where appropriate)
-        // 3. String concatenation -> f-strings
-
-        let changes_made = 0;
-
-        // Placeholder implementation
-        // In a real implementation, this would:
-        // 1. Find string literals with % formatting
-        // 2. Parse format strings and arguments
-        // 3. Convert to f-string syntax
-        // 4. Update the AST nodes
-
-        if changes_made > 0 {
-            self.changes.push(RefactorChange {
-                change_type: ChangeType::SyntaxModernized {
-                    description: format!("Modernized {} string formatting patterns", changes_made),
-                },
-                description: "Modernized string formatting".to_string(),
-                location: None,
-            });
-        }
-
-        Ok(())
+        Err(PyRustorError::refactor_error(
+            "modernize_string_formatting is not implemented yet",
+        ))
     }
 
     /// Remove deprecated imports and replace with modern alternatives
@@ -1178,6 +1045,61 @@ def old_function():
         assert!(result.contains("renamed_function_0"));
         assert!(result.contains("RenamedClass_0"));
 
+        Ok(())
+    }
+
+    #[test]
+    fn test_unimplemented_refactor_methods_return_error_without_recording_changes() -> Result<()> {
+        let parser = Parser::new();
+        let source = "import os\n\ndef hello():\n    return 'world'\n";
+        let ast = parser.parse_string(source)?;
+        let mut refactor = Refactor::new(ast);
+        let original_code = refactor.to_string()?;
+        let node_ref = refactor.find_nodes(Some("FunctionDef"))[0].clone();
+
+        let mut hints = HashMap::new();
+        hints.insert("hello".to_string(), "-> str".to_string());
+
+        let cases: Vec<(&str, Result<()>)> = vec![
+            ("add_type_hints", refactor.add_type_hints(hints)),
+            ("remove_unused_imports", refactor.remove_unused_imports()),
+            ("sort_imports", refactor.sort_imports()),
+            ("extract_method", refactor.extract_method("sub", 3, 4)),
+            ("inline_method", refactor.inline_method("hello")),
+            (
+                "modernize_string_formatting",
+                refactor.modernize_string_formatting(),
+            ),
+            (
+                "replace_node",
+                refactor.replace_node(&node_ref, "def hi(): pass"),
+            ),
+            ("remove_node", refactor.remove_node(&node_ref)),
+            (
+                "insert_before",
+                refactor.insert_before(&node_ref, "# before"),
+            ),
+            ("insert_after", refactor.insert_after(&node_ref, "# after")),
+            (
+                "replace_code_range",
+                refactor.replace_code_range(3, 4, "def hi(): pass"),
+            ),
+        ];
+
+        for (name, result) in cases {
+            match result {
+                Err(PyRustorError::RefactorError(msg)) => {
+                    assert!(
+                        msg.contains("not implemented"),
+                        "expected 'not implemented' in error for {name}, got: {msg}"
+                    );
+                }
+                other => panic!("expected RefactorError for {name}, got: {other:?}"),
+            }
+        }
+
+        assert!(refactor.changes().is_empty());
+        assert_eq!(refactor.to_string()?, original_code);
         Ok(())
     }
 }

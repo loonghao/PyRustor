@@ -185,25 +185,26 @@ def old_function():
         function_nodes = refactor.find_nodes("FunctionDef")
         assert len(function_nodes) == 1
         
-        # Test node operations (these are placeholder implementations)
+        # Test node operations (unimplemented operations should fail explicitly)
         node_ref = function_nodes[0]
-        
-        # Test replace_node
-        refactor.replace_node(node_ref, "def new_function(): return 'new'")
-        
-        # Test insert operations
-        refactor.insert_before(node_ref, "# Comment before")
-        refactor.insert_after(node_ref, "# Comment after")
-        
-        # Test remove_node
-        refactor.remove_node(node_ref)
-        
-        # Test range replacement
-        refactor.replace_code_range(1, 2, "# Replaced lines")
-        
-        # Verify changes were recorded
-        changes = refactor.change_summary()
-        assert len(changes) > 0
+
+        with pytest.raises(ValueError, match="not implemented"):
+            refactor.replace_node(node_ref, "def new_function(): return 'new'")
+
+        with pytest.raises(ValueError, match="not implemented"):
+            refactor.insert_before(node_ref, "# Comment before")
+
+        with pytest.raises(ValueError, match="not implemented"):
+            refactor.insert_after(node_ref, "# Comment after")
+
+        with pytest.raises(ValueError, match="not implemented"):
+            refactor.remove_node(node_ref)
+
+        with pytest.raises(ValueError, match="not implemented"):
+            refactor.replace_code_range(1, 2, "# Replaced lines")
+
+        # Verify no placeholder changes were recorded
+        assert refactor.change_summary() == "No changes made"
 
     def test_code_generator(self):
         """Test the code generator functionality."""

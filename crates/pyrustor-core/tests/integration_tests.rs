@@ -174,7 +174,8 @@ def save_results(results, filename):
     refactor.rename_class("DataProcessor", "DataTransformer")?;
     refactor.replace_import("pickle", "dill")?;
     refactor.modernize_syntax()?;
-    refactor.sort_imports()?;
+    let sort_err = refactor.sort_imports().unwrap_err();
+    assert!(sort_err.to_string().contains("not implemented"));
 
     // Verify all changes were recorded
     let changes = refactor.changes();
